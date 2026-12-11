@@ -205,7 +205,17 @@ rss:
       name: "药明康德（Bing News）"
       url: "https://www.bing.com/news/search?q=%E8%8D%AF%E6%98%8E%E5%BA%B7%E5%BE%B7&format=RSS"
       max_age_days: 3
-    # 注：「锐健马斯汀」实测 Bing 无结果，未单独建源
+
+    - id: "gnews-ruijian"
+      name: "锐健医疗（Google News）"
+      url: "https://news.google.com/rss/search?q=%E9%94%90%E5%81%A5%E5%8C%BB%E7%96%97&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 90
+
+    - id: "bing-ruijian"
+      name: "锐健医疗（Bing News）"
+      url: "https://www.bing.com/news/search?q=%E9%94%90%E5%81%A5%E5%8C%BB%E7%96%97%20%E8%BF%90%E5%8A%A8%E5%8C%BB%E5%AD%A6&format=RSS"
+      max_age_days: 90
+    # 注：「锐健马斯汀」实测 Bing 无结果；「锐健医疗」为该公司对外主力品牌名，覆盖更好
 
     # 自定义源示例
     # - id: "custom-feed"
@@ -435,7 +445,7 @@ notification:
       token: ""                       # ntfy 访问令牌（可选，用于私有主题）
 
     bark:
-      url: ""                         # Bark 推送 URL（格式：https://api.day.app/your_device_key）
+      url: "https://www.bing.com/news/search?q=%E9%94%90%E5%81%A5%E5%8C%BB%E7%96%97%20%E8%BF%90%E5%8A%A8%E5%8C%BB%E5%AD%A6&format=RSS"
 
     slack:
       webhook_url: ""                 # Slack Incoming Webhook URL
