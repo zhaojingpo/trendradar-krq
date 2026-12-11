@@ -127,19 +127,45 @@ rss:
   # - 正整数：覆盖全局设置，只推送此天数内的文章
   # - 0：禁用此频道的新鲜度过滤，推送所有文章
   feeds:
-    - id: "hacker-news"
-      name: "Hacker News"
-      url: "https://hnrss.org/frontpage"
+    - id: "gnews-device"
+      name: "医疗器械行业（Google News）"
+      url: "https://news.google.com/rss/search?q=%E5%8C%BB%E7%96%97%E5%99%A8%E6%A2%B0%20%E8%A1%8C%E4%B8%9A&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
 
-    - id: "ruanyifeng"
-      name: "阮一峰的网络日志"
-      url: "http://www.ruanyifeng.com/blog/atom.xml"
-      enabled: false                  # 禁用
-      # max_age_days: 3               # 示例：推送 3 天内的文章（更新较慢的博客）
-     
-    - id: "yahoo-finance"
-      name: "雅虎财经"
-      url: "https://finance.yahoo.com/news/rssindex"
+    - id: "gnews-aesthetic"
+      name: "医美行业（Google News）"
+      url: "https://news.google.com/rss/search?q=%E5%8C%BB%E7%BE%8E%20%E8%A1%8C%E4%B8%9A&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
+
+    - id: "gnews-collagen"
+      name: "胶原蛋白医美（Google News）"
+      url: "https://news.google.com/rss/search?q=%E8%83%B6%E5%8E%9F%E8%9B%8B%E7%99%BD%20%E5%8C%BB%E7%BE%8E&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
+
+    - id: "gnews-approval"
+      name: "器械注册审批（Google News）"
+      url: "https://news.google.com/rss/search?q=%E5%8C%BB%E7%96%97%E5%99%A8%E6%A2%B0%20%E6%B3%A8%E5%86%8C%E8%AF%81%20NMPA&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
+
+    - id: "gnews-tender"
+      name: "耗材集采（Google News）"
+      url: "https://news.google.com/rss/search?q=%E5%8C%BB%E7%94%A8%E8%80%97%E6%9D%90%20%E9%9B%86%E9%87%87&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
+
+    - id: "gnews-krq"
+      name: "珂芮绮/珂瑞康（Google News）"
+      url: "https://news.google.com/rss/search?q=%E7%8F%82%E8%8A%AE%E7%BB%AE%20OR%20%E7%8F%82%E7%91%9E%E5%BA%B7&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
+
+    - id: "gnews-hdpharm"
+      name: "华东医药（Google News）"
+      url: "https://news.google.com/rss/search?q=%E5%8D%8E%E4%B8%9C%E5%8C%BB%E8%8D%AF&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
+
+    - id: "gnews-wuxi"
+      name: "药明康德（Google News）"
+      url: "https://news.google.com/rss/search?q=%E8%8D%AF%E6%98%8E%E5%BA%B7%E5%BE%B7&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
 
     # 自定义源示例
     # - id: "custom-feed"
