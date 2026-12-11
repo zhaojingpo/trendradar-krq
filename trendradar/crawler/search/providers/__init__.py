@@ -14,6 +14,7 @@ from trendradar.crawler.search.providers.tavily import TavilySearchProvider
 from trendradar.crawler.search.providers.serper import SerperSearchProvider
 from trendradar.crawler.search.providers.brave import BraveSearchProvider
 from trendradar.crawler.search.providers.exa import ExaSearchProvider
+from trendradar.crawler.search.providers.bocha import BochaSearchProvider
 
 _PROVIDER_REGISTRY: Dict[str, Type[BaseSearchProvider]] = {
     "deepseek": DeepSeekSearchProvider,
@@ -21,6 +22,7 @@ _PROVIDER_REGISTRY: Dict[str, Type[BaseSearchProvider]] = {
     "serper": SerperSearchProvider,
     "brave": BraveSearchProvider,
     "exa": ExaSearchProvider,
+    "bocha": BochaSearchProvider,
 }
 
 

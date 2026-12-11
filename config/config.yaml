@@ -225,8 +225,8 @@ rss:
 #   - 默认内置 DeepSeek 搜索引擎，后续也可接入其他搜索服务
 # ===============================================================
 web_search:
-  enabled: false                      # 是否开启联网搜索（true=开启, false=关闭，默认关闭）
-  provider: "deepseek"                # 搜索引擎（默认 deepseek，后续可扩展其他引擎）
+  enabled: true                       # 是否开启联网搜索（true=开启, false=关闭，默认关闭）
+  provider: "bocha"                # 搜索引擎（deepseek / tavily / serper / brave / exa / bocha）
   queries_file: ""                    # 搜索任务文件（留空默认用 config/search_queries.txt）
                                       # 自定义文件可放到 config/custom/search/ 目录，直接填文件名即可
 
@@ -252,7 +252,7 @@ web_search:
   notification_show_snippet: false    # 发到飞书/钉钉/微信等消息里时，是否附带一小段摘要（网页版报告始终显示摘要）
 
   # 搜索引擎账号设置（敏感密钥建议放到 .env 或 GitHub Secrets 的对应环境变量里）
-  # 可用引擎：deepseek / tavily / serper / brave / exa
+  # 可用引擎：deepseek / tavily / serper / brave / exa / bocha
   providers:
     deepseek:
       api_key: ""                     # DeepSeek 密钥（留空时自动读取 WEB_SEARCH_API_KEY；
@@ -283,6 +283,11 @@ web_search:
       api_key: ""                     # 环境变量 EXA_API_KEY；免费额度 $10/月
       api_base: "https://api.exa.ai"
       type: "auto"                    # auto / neural / keyword
+
+    bocha:
+      api_key: ""                     # 环境变量 BOCHA_API_KEY；注册领 1,000 次免费资源包（3 个月有效）
+      api_base: "https://api.bocha.cn"
+      summary: true                   # 是否返回长文本摘要（true=摘要更完整，适合 AI 分析）
 
 
 # ===============================================================

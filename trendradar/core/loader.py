@@ -21,6 +21,7 @@ _PROVIDER_KEY_ENVS: Dict[str, str] = {
     "serper": "SERPER_API_KEY",
     "brave": "BRAVE_API_KEY",
     "exa": "EXA_API_KEY",
+    "bocha": "BOCHA_API_KEY",
 }
 
 
