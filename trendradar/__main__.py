@@ -19,6 +19,7 @@ from trendradar.core.analyzer import convert_keyword_stats_to_platform_stats
 from trendradar.crawler import DataFetcher
 from trendradar.storage import convert_crawl_results_to_news_data
 from trendradar.utils.time import DEFAULT_TIMEZONE, is_within_days, calculate_days_old, format_iso_time_friendly
+from trendradar.utils.media_source import split_media_suffix
 from trendradar.ai import AIAnalyzer, AIAnalysisResult
 from trendradar.core.scheduler import ResolvedSchedule
 from trendradar.commands import check_all_versions, run_doctor, run_test_notification, handle_status_commands
@@ -632,7 +633,8 @@ class NewsAnalyzer:
                             "items": [],
                         }
                     feed_items_map[feed_id]["items"].append({
-                        "title": item.get("title", ""),
+                        "title": item.get("display_title") or item.get("title", ""),
+                        "media_name": item.get("media_name", ""),
                         "url": item.get("url", ""),
                         "published_at": item.get("published_at", ""),
                         "author": item.get("author", ""),
@@ -1335,6 +1337,7 @@ class NewsAnalyzer:
 
         # 构建 feed_id -> max_age_days 的映射
         feed_max_age_map = {}
+        feed_url_map = {}
         for feed_cfg in self.ctx.rss_feeds:
             feed_id = feed_cfg.get("id", "")
             max_age = feed_cfg.get("max_age_days")
@@ -1343,6 +1346,7 @@ class NewsAnalyzer:
                     feed_max_age_map[feed_id] = int(max_age)
                 except (ValueError, TypeError):
                     pass
+            feed_url_map[feed_id] = feed_cfg.get("url", "")
 
         for feed_id, items in items_dict.items():
             # 确定此 feed 的 max_age_days
@@ -1367,10 +1371,19 @@ class NewsAnalyzer:
                             })
                         continue  # 跳过超过指定天数的文章
 
+                # 聚合源（Google News 等）标题形如「正文 - 媒体名」，
+                # 提取媒体名作为展示来源；title 保留原文用于关键词匹配
+                display_title, media_name = split_media_suffix(
+                    item.title, feed_url_map.get(feed_id, "")
+                )
+
                 rss_items.append({
                     "title": item.title,
+                    "display_title": display_title,
+                    "media_name": media_name,
                     "feed_id": feed_id,
                     "feed_name": id_to_name.get(feed_id, feed_id),
+                    "feed_url": feed_url_map.get(feed_id, ""),
                     "url": item.url,
                     "published_at": item.published_at,
                     "summary": item.summary,

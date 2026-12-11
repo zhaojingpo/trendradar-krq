@@ -643,8 +643,9 @@ def count_rss_frequency(
                 rank = url_to_rank.get(url, 99) if url else 99
 
                 title_data = {
-                    "title": title,
-                    "source_name": item.get("feed_name", item.get("feed_id", "RSS")),
+                    "title": item.get("display_title") or title,
+                    "source_name": item.get("media_name")
+                    or item.get("feed_name", item.get("feed_id", "RSS")),
                     "time_display": time_display,
                     "count": 1,  # RSS 条目通常只出现一次
                     "ranks": [rank],

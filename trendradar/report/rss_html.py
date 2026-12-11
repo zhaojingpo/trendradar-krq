@@ -203,6 +203,12 @@ def render_rss_html_content(
                 font-weight: 500;
             }
 
+            .rss-source {
+                color: #2563eb;
+                font-size: 12px;
+                font-weight: 500;
+            }
+
             .rss-title {
                 font-size: 15px;
                 line-height: 1.5;
@@ -347,13 +353,14 @@ def render_rss_html_content(
                     </div>"""
 
         for item in items:
-            raw_title = item.get("title", "")
+            raw_title = item.get("display_title") or item.get("title", "")
             if not raw_title or not raw_title.strip():
                 raw_title = item.get("url", "") or item.get("feed_name", "")
             escaped_title = html_escape(raw_title)
             url = item.get("url", "")
             published_at = item.get("published_at", "")
             author = item.get("author", "")
+            media = item.get("media_name", "")
             summary = item.get("summary", "")
 
             html += """
@@ -362,6 +369,9 @@ def render_rss_html_content(
 
             if published_at:
                 html += f'<span class="rss-time">{html_escape(published_at)}</span>'
+
+            if media:
+                html += f'<span class="rss-source">{html_escape(media)}</span>'
 
             if author:
                 html += f'<span class="rss-author">by {html_escape(author)}</span>'

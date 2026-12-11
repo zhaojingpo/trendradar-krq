@@ -305,7 +305,8 @@ def _render_rss_section_feishu(rss_items: list, separator: str = "---") -> str:
         text_content += f"**{feed_name}** ({len(items)} 条)\n\n"
 
         for i, item in enumerate(items, 1):
-            title = item.get("title", "")
+            title = item.get("display_title") or item.get("title", "")
+            media = item.get("media_name", "")
             url = item.get("url", "")
             published_at = item.get("published_at", "")
 
@@ -313,6 +314,9 @@ def _render_rss_section_feishu(rss_items: list, separator: str = "---") -> str:
                 text_content += f"  {i}. [{title}]({url})"
             else:
                 text_content += f"  {i}. {title}"
+
+            if media:
+                text_content += f" <font color='grey'>[{media}]</font>"
 
             if published_at:
                 text_content += f" <font color='grey'>- {published_at}</font>"
@@ -348,7 +352,8 @@ def _render_rss_section_markdown(rss_items: list) -> str:
         text_content += f"**{feed_name}** ({len(items)} 条)\n"
 
         for i, item in enumerate(items, 1):
-            title = item.get("title", "")
+            title = item.get("display_title") or item.get("title", "")
+            media = item.get("media_name", "")
             url = item.get("url", "")
             published_at = item.get("published_at", "")
 
@@ -356,6 +361,9 @@ def _render_rss_section_markdown(rss_items: list) -> str:
                 text_content += f"  {i}. [{title}]({url})"
             else:
                 text_content += f"  {i}. {title}"
+
+            if media:
+                text_content += f" `[{media}]`"
 
             if published_at:
                 text_content += f" `{published_at}`"
