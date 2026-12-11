@@ -43,8 +43,17 @@ class BochaSearchProvider(HttpSearchProvider):
     def _freshness_value(freshness_days: int) -> str:
         """把天数映射成博查的 freshness 枚举
 
-        博查官方推荐 noLimit（其排序算法会自行改写时间范围），
-        所以只在明确指定天数时收窄，否则保持不限。
+        实测（2026-12-12）两个方向都会失效，必须靠调用方选对窗口：
+
+        - 不传时间限制（noLimit）：按相关性排，返回的多是权重高的旧页面。
+          '"珂芮绮" 胶原蛋白' 无限制 -> 全是 2026-03/04 的页面；
+          同一 query 传 oneWeek -> 都是 2026-12-09 前后，且标题精准。
+        - 传了过窄的窗口：窗口内确实没内容时，博查会强行返回近形词。
+          '"珂蕾佳"' 传 oneMonth -> 跑偏成珂拉琪、温瑞康；
+          同一 query 不传 -> 5 条全是珂蕾佳（天眼查/美博会/东方财富）。
+
+        所以这里照常映射，稀疏对象请调用方把 ~Nd 设成 365 天左右，
+        让博查有足够候选，再由 fetcher 的 is_within_days 本地过滤。
         """
         if freshness_days <= 0:
             return "noLimit"
