@@ -40,8 +40,9 @@ app:
 # 详细时间线图请查看 config/timeline.yaml
 # ===============================================================
 schedule:
-  enabled: false                        # 是否启用调度系统（true=启用, false=关闭，默认关闭）
-  preset: "morning_evening"             # 预设模板名称（见上方说明）
+  enabled: true                         # 是否启用调度系统（true=启用, false=关闭，默认关闭）
+  preset: "krq_daily_search"            # 预设模板名称（见 config/timeline.yaml）
+                                       # 全天增量推送 + 联网搜索仅每天早上 09:00-11:00 跑一次
 
 
 # ===============================================================

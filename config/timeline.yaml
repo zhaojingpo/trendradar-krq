@@ -351,6 +351,57 @@ presets:
       7: "all_day"
 
 
+  # ───────────────────────────────────────────────────────────
+  # 5️⃣ krq_daily_search - 增量推送 + 每天早上一次联网搜索
+  #
+  # 在 always_on 的基础上，把联网搜索限制在每天早上一个时段内执行一次，
+  # 其余时间只采集热榜 + RSS，不消耗搜索引擎额度。
+  #
+  # 默认（全天）：采集 ✓ | 推送 ✓ incremental | 联网搜索 ✗
+  # 早间搜索 09:00-11:00：联网搜索 ✓（每天仅一次）
+  #
+  # 说明：GitHub Actions 的 cron 是每小时第 33 分钟，窗口留 2 小时
+  #       是为了容忍调度延迟；once.search 保证当天只真正搜一次。
+  # ───────────────────────────────────────────────────────────
+  krq_daily_search:
+    name: "增量推送 + 每日早间搜索"
+    description: "全天增量推送，联网搜索每天早上只跑一次，省搜索额度。"
+
+    default:
+      collect: true                # 始终采集热榜 + RSS
+      analyze: false               # 不做 AI 分析（ai_analysis 总开关也是关的）
+      ai_mode: "current"
+      push: true                   # 有新增就推送
+      report_mode: "incremental"   # 只推新增，避免重复打扰
+      search: false                # 默认不发起联网搜索（省额度）
+      once:
+        analyze: false
+        push: false
+        search: false
+
+    periods:
+      morning_search:
+        name: "早间联网搜索"
+        start: "09:00"
+        end: "11:00"               # 跨度 2h，覆盖 09:33 的 cron 并容忍延迟
+        search: true               # 只有这个时段发起联网搜索
+        once:
+          search: true             # 当天只搜一次，之后的运行直接跳过
+
+    day_plans:
+      all_day:
+        periods: ["morning_search"]
+
+    week_map:
+      1: "all_day"
+      2: "all_day"
+      3: "all_day"
+      4: "all_day"
+      5: "all_day"
+      6: "all_day"
+      7: "all_day"
+
+
 # ═══════════════════════════════════════════════════════════════
 #
 # 5️⃣ 自定义模式
