@@ -139,6 +139,7 @@ class RSSFetcher:
                     published_at=parsed.published_at or "",
                     summary=parsed.summary or "",
                     author=parsed.author or "",
+                    news_source=parsed.news_source or "",
                     crawl_time=crawl_time,
                     first_time=crawl_time,
                     last_time=crawl_time,

@@ -15,6 +15,15 @@ from .config import parse_multi_account_config, validate_paired_configs
 from trendradar.utils.time import DEFAULT_TIMEZONE
 
 
+# 各联网搜索引擎对应的专属密钥环境变量（GitHub Secrets 场景下互不干扰）
+_PROVIDER_KEY_ENVS: Dict[str, str] = {
+    "tavily": "TAVILY_API_KEY",
+    "serper": "SERPER_API_KEY",
+    "brave": "BRAVE_API_KEY",
+    "exa": "EXA_API_KEY",
+}
+
+
 def _get_env_bool(key: str) -> Optional[bool]:
     """从环境变量获取布尔值，如果未设置返回 None"""
     value = os.environ.get(key, "").strip().lower()
@@ -270,6 +279,15 @@ def _load_web_search_config(config_data: Dict, ai_config: Optional[Dict] = None)
         if api_base_env:
             p_cfg["api_base"] = api_base_env
         providers[provider] = p_cfg
+
+    # 各免费引擎支持用专属环境变量注入密钥（GitHub Secrets 场景下互不干扰）
+    for pname, env_name in _PROVIDER_KEY_ENVS.items():
+        env_key = _get_env_str(env_name)
+        if not env_key:
+            continue
+        cfg = dict(providers.get(pname, {}))
+        cfg["api_key"] = env_key
+        providers[pname] = cfg
 
     # 数值安全转换
     def _safe_int(val: Any, default: int, min_val: Optional[int] = None, max_val: Optional[int] = None) -> int:

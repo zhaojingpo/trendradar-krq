@@ -30,6 +30,7 @@ class ParsedRSSItem:
     summary: Optional[str] = None
     author: Optional[str] = None
     guid: Optional[str] = None
+    news_source: Optional[str] = None   # 聚合源提供的原始媒体名（如 Bing News 的 news_source）
 
 
 class RSSParser:
@@ -243,9 +244,11 @@ class RSSParser:
         if not title:
             return None
 
+        url = self._unwrap_redirect_url(url)
         published_at = self._parse_date(entry)
         summary = self._parse_summary(entry)
         author = self._parse_author(entry)
+        news_source = self._parse_news_source(entry)
         guid = entry.get("id") or entry.get("guid", {}).get("value") or url
 
         return ParsedRSSItem(
@@ -255,7 +258,53 @@ class RSSParser:
             summary=summary,
             author=author,
             guid=guid,
+            news_source=news_source,
         )
+
+    @staticmethod
+    def _unwrap_redirect_url(url: str) -> str:
+        """还原聚合源的跳转链接，取出其中的真实原文地址
+
+        Bing News RSS 的 link 形如
+        ``http://www.bing.com/news/apiclick.aspx?...&url=https%3A%2F%2Fnews.tom.com%2F...``，
+        直接推送会让用户多点一次跳转，且同一篇文章的跳转参数每次不同，
+        会破坏按 URL 的去重。这里把 ``url=`` 参数解码后还原。
+        """
+        if not url:
+            return url
+        try:
+            from urllib.parse import parse_qs, urlparse
+
+            parsed = urlparse(url)
+            host = (parsed.hostname or "").lower()
+            if "bing.com" not in host or "apiclick" not in parsed.path.lower():
+                return url
+
+            target = parse_qs(parsed.query).get("url", [""])[0]
+            target = (target or "").strip()
+            if target.lower().startswith(("http://", "https://")):
+                return target
+        except Exception:
+            pass
+        return url
+
+    @staticmethod
+    def _parse_news_source(entry: Any) -> Optional[str]:
+        """提取聚合源提供的原始媒体名
+
+        Bing News RSS 用 ``<News:Source>`` 标记媒体名，feedparser 解析为
+        ``news_source`` 字段（普通 RSS 源没有这个字段）。
+        """
+        for key in ("news_source", "source"):
+            value = entry.get(key)
+            if not value:
+                continue
+            if isinstance(value, dict):
+                value = value.get("title") or value.get("value") or ""
+            text = str(value).strip()
+            if text:
+                return text
+        return None
 
     def _clean_text(self, text: str) -> str:
         """清理文本"""

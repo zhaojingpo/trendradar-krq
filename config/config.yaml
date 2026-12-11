@@ -167,6 +167,45 @@ rss:
       url: "https://news.google.com/rss/search?q=%E8%8D%AF%E6%98%8E%E5%BA%B7%E5%BE%B7&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
       max_age_days: 3               # 行业资讯更新慢，放宽到 3 天
 
+    # ── Bing News 关键词源（免费、免 Key，索引与 Google News 不重叠，用于补量）──
+    # 媒体名取自 Bing 的 news_source 字段，跳转链接会自动还原为原文直链
+    # ⚠️ Bing News RSS 不支持 OR 操作符（用了会返回空结果），一个源只放一个关键词
+    - id: "bing-krq"
+      name: "珂芮绮（Bing News）"
+      url: "https://www.bing.com/news/search?q=%E7%8F%82%E8%8A%AE%E7%BB%AE&format=RSS"
+      max_age_days: 3
+
+    - id: "bing-krk"
+      name: "珂瑞康生物（Bing News）"
+      url: "https://www.bing.com/news/search?q=%E7%8F%82%E7%91%9E%E5%BA%B7%E7%94%9F%E7%89%A9&format=RSS"
+      max_age_days: 3
+
+    - id: "bing-deshi"
+      name: "德适生物（Bing News）"
+      url: "https://www.bing.com/news/search?q=%E5%BE%B7%E9%80%82%E7%94%9F%E7%89%A9&format=RSS"
+      max_age_days: 3
+
+    - id: "bing-collagen"
+      name: "胶原蛋白医美（Bing News）"
+      url: "https://www.bing.com/news/search?q=%E8%83%B6%E5%8E%9F%E8%9B%8B%E7%99%BD%20%E5%8C%BB%E7%BE%8E%20%E6%B3%A8%E5%B0%84&format=RSS"
+      max_age_days: 3
+
+    - id: "bing-device"
+      name: "器械注册审批（Bing News）"
+      url: "https://www.bing.com/news/search?q=%E5%8C%BB%E7%96%97%E5%99%A8%E6%A2%B0%20%E6%B3%A8%E5%86%8C%E8%AF%81%20NMPA&format=RSS"
+      max_age_days: 3
+
+    - id: "bing-hdpharm"
+      name: "华东医药（Bing News）"
+      url: "https://www.bing.com/news/search?q=%E5%8D%8E%E4%B8%9C%E5%8C%BB%E8%8D%AF&format=RSS"
+      max_age_days: 3
+
+    - id: "bing-wuxi"
+      name: "药明康德（Bing News）"
+      url: "https://www.bing.com/news/search?q=%E8%8D%AF%E6%98%8E%E5%BA%B7%E5%BE%B7&format=RSS"
+      max_age_days: 3
+    # 注：「锐健马斯汀」实测 Bing 无结果，未单独建源
+
     # 自定义源示例
     # - id: "custom-feed"
     #   name: "自定义源"
@@ -211,13 +250,38 @@ web_search:
   need_content: false                 # 是否顺带抓取整篇网页正文（默认 false；普通展示和 AI 分析用自带摘要就够了）
   notification_show_snippet: false    # 发到飞书/钉钉/微信等消息里时，是否附带一小段摘要（网页版报告始终显示摘要）
 
-  # 搜索引擎账号设置（敏感密钥建议放到 .env 或 GitHub Secrets 的 WEB_SEARCH_API_KEY 里）
+  # 搜索引擎账号设置（敏感密钥建议放到 .env 或 GitHub Secrets 的对应环境变量里）
+  # 可用引擎：deepseek / tavily / serper / brave / exa
   providers:
     deepseek:
       api_key: ""                     # DeepSeek 密钥（留空时自动读取 WEB_SEARCH_API_KEY；
                                       # 如果下方 AI 模型用的也是 DeepSeek，会自动复用 AI_API_KEY，不用重复填写）
       api_base: "https://api.deepseek.com"
       localization: ""                # 可选：填一个 IP 地址，用来影响搜索结果的地区偏好
+
+    # ── 以下为免费额度引擎，密钥留空时自动读取同名环境变量 ──
+    tavily:
+      api_key: ""                     # 环境变量 TAVILY_API_KEY；免费额度 1,000 积分/月
+      api_base: "https://api.tavily.com"
+      search_depth: "basic"           # basic / advanced（advanced 更准但更耗额度）
+      topic: "general"                # general / news / finance
+
+    serper:
+      api_key: ""                     # 环境变量 SERPER_API_KEY；免费额度 2,500 次（一次性）
+      api_base: "https://google.serper.dev"
+      gl: "cn"                        # 搜索地区
+      hl: "zh-cn"                     # 界面语言
+
+    brave:
+      api_key: ""                     # 环境变量 BRAVE_API_KEY；免费额度 $5/月（约 1,000 次）
+      api_base: "https://api.search.brave.com"
+      country: "CN"
+      search_lang: "zh-hans"
+
+    exa:
+      api_key: ""                     # 环境变量 EXA_API_KEY；免费额度 $10/月
+      api_base: "https://api.exa.ai"
+      type: "auto"                    # auto / neural / keyword
 
 
 # ===============================================================

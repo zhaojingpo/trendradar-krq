@@ -19,7 +19,7 @@ from trendradar.core.analyzer import convert_keyword_stats_to_platform_stats
 from trendradar.crawler import DataFetcher
 from trendradar.storage import convert_crawl_results_to_news_data
 from trendradar.utils.time import DEFAULT_TIMEZONE, is_within_days, calculate_days_old, format_iso_time_friendly
-from trendradar.utils.media_source import split_media_suffix
+from trendradar.utils.media_source import resolve_media_name
 from trendradar.ai import AIAnalyzer, AIAnalysisResult
 from trendradar.core.scheduler import ResolvedSchedule
 from trendradar.commands import check_all_versions, run_doctor, run_test_notification, handle_status_commands
@@ -1371,10 +1371,14 @@ class NewsAnalyzer:
                             })
                         continue  # 跳过超过指定天数的文章
 
-                # 聚合源（Google News 等）标题形如「正文 - 媒体名」，
-                # 提取媒体名作为展示来源；title 保留原文用于关键词匹配
-                display_title, media_name = split_media_suffix(
-                    item.title, feed_url_map.get(feed_id, "")
+                # 聚合源提取原始媒体名作为展示来源：
+                #   Google News → 标题形如「正文 - 媒体名」，拆出尾部媒体名
+                #   Bing News   → 标题不带后缀，媒体名取 news_source 字段
+                # title 保留原文用于关键词匹配
+                display_title, media_name = resolve_media_name(
+                    item.title,
+                    feed_url_map.get(feed_id, ""),
+                    getattr(item, "news_source", "") or "",
                 )
 
                 rss_items.append({

@@ -79,6 +79,7 @@ class RSSItem:
     published_at: str = ""              # RSS 发布时间（ISO 格式）
     summary: str = ""                   # 摘要/描述
     author: str = ""                    # 作者
+    news_source: str = ""               # 聚合源提供的原始媒体名（如 Bing News 的 news_source）
     crawl_time: str = ""                # 抓取时间（HH:MM 格式）
 
     # 统计信息
@@ -96,6 +97,7 @@ class RSSItem:
             "published_at": self.published_at,
             "summary": self.summary,
             "author": self.author,
+            "news_source": self.news_source,
             "crawl_time": self.crawl_time,
             "first_time": self.first_time,
             "last_time": self.last_time,
@@ -113,6 +115,7 @@ class RSSItem:
             published_at=data.get("published_at", ""),
             summary=data.get("summary", ""),
             author=data.get("author", ""),
+            news_source=data.get("news_source", ""),
             crawl_time=data.get("crawl_time", ""),
             first_time=data.get("first_time", ""),
             last_time=data.get("last_time", ""),
