@@ -299,6 +299,11 @@ web_search:
       api_base: "https://api.bocha.cn"
       summary: true                   # 是否返回长文本摘要（true=摘要更完整，适合 AI 分析）
 
+    tinyfish:
+      api_key: ""                     # 环境变量 TINYFISH_API_KEY；免费额度 12,000 次/天（300 次/分上限）
+      api_base: "https://api.search.tinyfish.ai"
+      page: 0                         # 单页固定 10 条，需要翻页时改页号（从 0 开始）
+
 
 # ===============================================================
 # 4. 报告模式
