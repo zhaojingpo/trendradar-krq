@@ -450,7 +450,7 @@ notification:
       token: ""                       # ntfy 访问令牌（可选，用于私有主题）
 
     bark:
-      url: "https://www.bing.com/news/search?q=%E9%94%90%E5%81%A5%E5%8C%BB%E7%96%97%20%E8%BF%90%E5%8A%A8%E5%8C%BB%E5%AD%A6&format=RSS"
+      url: ""                         # Bark 推送 URL（格式：https://api.day.app/your_device_key）
 
     slack:
       webhook_url: ""                 # Slack Incoming Webhook URL
